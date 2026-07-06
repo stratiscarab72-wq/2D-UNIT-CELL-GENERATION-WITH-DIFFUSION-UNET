@@ -50,7 +50,7 @@ import matplotlib.pyplot as plt
 # ---- Data ----
 # DATA_PATH is the "primary" dataset: it is what's used in single-dataset mode
 # (MIX_DATASETS = False) and what the sampler reads to pull "real" targets.
-DATA_PATH   = os.path.join("data", "rve_dataset_crystal.npz")
+DATA_PATH   = os.path.join("data_upsampled", "rve_dataset_upsampled_64.npz")
 IMG_SIZE    = 64
 IMG_DIM     = IMG_SIZE * IMG_SIZE      # only used when flattening for stats
 
@@ -69,10 +69,10 @@ TRAIN_SPLIT = 0.8     # fraction of N_USE used for training; the rest is validat
 #     is then shuffled and split train/val. Mixing different schemas is fine:
 #     each file contributes the same [C11, C12, C22, C33] 4-vector regardless of
 #     whether it stores `properties_raw` or a 3x3 `C_hom`.
-MIX_DATASETS = False
+MIX_DATASETS = True
 DATASETS = [
-    (DATA_PATH,                                   0.5),   # 50% crystal
-    (os.path.join("data", "rve_dataset.npz"),     0.5),   # 50% random-field
+    (DATA_PATH,                                   0.8),   # 80% 2D Orthotripic
+    (os.path.join("data", "rve_dataset_crystal.npz"),     0.2),   # 20% crystal
 ]
 
 # ---- C_hom conditioning ----

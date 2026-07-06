@@ -266,12 +266,12 @@ def main():
 
     # === Pick your target — one of: "real", "manual", "isotropic", "interp" ===
     # In every mode c_hom_target is the 4-vector [C11, C12, C22, C33].
-    TARGET_MODE = ("real")
+    TARGET_MODE = ("manual")
 
     if TARGET_MODE == "real":
         # Pull a real label straight from the dataset (always in-distribution).
         d = np.load(DATA_PATH)
-        SAMPLE_IDX = 2010                        # change to any 0..N-1
+        SAMPLE_IDX = 3010                        # change to any 0..N-1
         # Two dataset schemas (same convention as train_DDPM_UNet.load_dataset):
         #   - downloaded:      properties_raw[:, :4] = [C11, C12, C22, C33]
         #   - crystal/home-gen: full 3x3 C_hom (pull the 4 components by index)
@@ -284,7 +284,7 @@ def main():
 
     elif TARGET_MODE == "manual":
         # Hand-write [C11, C12, C22, C33].
-        c_hom_target = np.array([0.30, 0.05, 0.1, 0.04], dtype=np.float32)
+        c_hom_target = np.array([0.5, 0.2, 0.4, 0.12], dtype=np.float32)
 
     elif TARGET_MODE == "isotropic":
         # Build from physical intuition (Young's modulus E, Poisson's ratio nu).
