@@ -22,7 +22,7 @@ More details are in the technical report: _[link to report]_
 | `rve_homogenization.py` | The FEM homogenization code (numpy/scipy only). `homogenize(rho)` takes a 0/1 image and returns its 3×3 effective stiffness matrix (plane stress, periodic boundary conditions). |
 | `data/rve_dataset_upsampled_64_relabeled.npz` | Full dataset: 165,928 microstructures at 64×64, labelled with our FEM code. |
 | `data/rve_dataset_64_unique.npz` | The same dataset with exact duplicate images removed: 90,245 unique microstructures. The 550-epoch model was trained on this file. |
-| `weights/unet_5M_350ep/` | Trained weights of the smaller model (4.8M parameters, 350 epochs). |
+| `weights/` | Trained weights of the smaller model (4.8M parameters, 350 epochs). |
 
 ---
 
